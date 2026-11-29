@@ -1,0 +1,97 @@
+@extends('layouts.app')
+
+@section('title', 'Dashboard Guru')
+
+@section('content')
+<div class="row mb-4">
+    <div class="col-12">
+        <h4 class="fw-bold" style="color: #455A64;">
+            <i class="fas fa-chalkboard-teacher me-2"></i>Dashboard Guru
+        </h4>
+        <p class="text-muted">Selamat datang kembali, {{ Auth::user()->name }}!</p>
+    </div>
+</div>
+
+{{-- Statistik --}}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 text-center bg-primary bg-opacity-10">
+            <i class="fas fa-door-open fa-2x text-primary mb-2"></i>
+            <h4 class="fw-bold text-primary">{{ $kelasDiampu->count() }}</h4>
+            <small class="text-muted">Kelas Aktif</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 text-center bg-success bg-opacity-10">
+            <i class="fas fa-users fa-2x text-success mb-2"></i>
+            <h4 class="fw-bold text-success">{{ $totalSiswa }}</h4>
+            <small class="text-muted">Total Siswa</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 text-center bg-info bg-opacity-10">
+            <i class="fas fa-book fa-2x text-info mb-2"></i>
+            <h4 class="fw-bold text-info">{{ $totalMateri }}</h4>
+            <small class="text-muted">Materi</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 text-center bg-warning bg-opacity-10">
+            <i class="fas fa-question-circle fa-2x text-warning mb-2"></i>
+            <h4 class="fw-bold text-warning">{{ $totalKuis }}</h4>
+            <small class="text-muted">Kuis</small>
+        </div>
+    </div>
+</div>
+
+
+{{-- Kelas yang Diampu --}}
+<h5 class="fw-bold mt-4 mb-3" style="color: #455A64;">
+    <i class="fas fa-graduation-cap me-2"></i>Kelas yang Diampu
+</h5>
+
+@forelse($kelasDiampu as $kelas)
+    <div class="card border-0 shadow-sm rounded-4 p-3 mb-3 border-start border-primary border-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap">
+            <div>
+                <h5 class="fw-bold mb-1">{{ $kelas->nama_kelas }}
+                    <span class="badge bg-primary ms-2">{{ $kelas->kode_kelas }}</span>
+                </h5>
+                <p class="text-muted small mb-2">Tahun Ajaran: {{ $kelas->tahun_ajaran }}</p>
+                <p class="text-muted small">{{ $kelas->deskripsi ?? 'Tidak ada deskripsi' }}</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2 mt-md-0">
+                {{-- Tombol Utama (selalu terlihat) --}}
+                <a href="{{ route('guru.materi.create') }}" class="btn btn-outline-primary btn-sm rounded-pill">
+                    <i class="fas fa-file-upload me-1"></i> Upload Materi
+                </a>
+                <a href="{{ route('guru.kuis.create') }}" class="btn btn-outline-success btn-sm rounded-pill">
+                    <i class="fas fa-pencil-alt me-1"></i> Buat Kuis
+                </a>
+
+                {{-- Dropdown Menu --}}
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-ellipsis-h"></i> Lainnya
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('guru.tugas.create') }}"><i class="fas fa-tasks me-2"></i>Buat Tugas</a></li>
+                        <li><a class="dropdown-item" href="{{ route('guru.absensi.create') }}"><i class="fas fa-clipboard-list me-2"></i>Buat Absensi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('kelas.leaderboard', $kelas->id) }}"><i class="fas fa-trophy me-2"></i>Leaderboard</a></li>
+                        <li><a class="dropdown-item" href="{{ route('guru.tugas.index') }}"><i class="fas fa-eye me-2"></i>Lihat Tugas</a></li>
+                        <li><a class="dropdown-item" href="{{ route('guru.absensi.index') }}"><i class="fas fa-list me-2"></i>Semua Absensi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('guru.kelas.siswa', $kelas->id) }}"><i class="fas fa-users me-2"></i>Lihat Siswa</a></li>
+                        <li><a class="dropdown-item" href="{{ route('guru.materi.index') }}"><i class="fas fa-book me-2"></i>Materi Saya</a></li>
+                        <li><a class="dropdown-item" href="{{ route('guru.kuis.index') }}"><i class="fas fa-question-circle me-2"></i>Kuis Saya</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+@empty
+    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+        <i class="fas fa-door-open fa-3x text-muted mb-3"></i>
+        <p class="text-muted">Belum ada kelas yang diampu. Hubungi Admin untuk membuatkan kelas.</p>
+    </div>
+@endforelse
+@endsection
