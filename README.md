@@ -62,7 +62,27 @@ Pengembangan aplikasi menggunakan metode Agile melalui tahapan perencanaan, peng
 ## Status Proyek
 
 Proyek telah dikembangkan dan digunakan sebagai hasil tugas akhir akademik. Demo online belum tersedia untuk saat ini.
+## Tampilan Aplikasi
 
+Berikut beberapa tampilan dari aplikasi Edugamify:
+
+### 1. Dashboard Admin
+![Dashboard Admin](Screenshot/TAMPILAN%20WEB%20ASLI/admin/Dashboard%20admin.png)
+
+### 2. Dashboard Guru
+![Dashboard Guru](Screenshot/TAMPILAN%20WEB%20ASLI/guru/dashboard%20guru.png)
+
+### 3. Dashboard Siswa
+![Dashboard Siswa](Screenshot/TAMPILAN%20WEB%20ASLI/siswa/dashboard%20siswa.png)
+
+### 4. Detail Kelas (Materi)
+![Detail Kelas](Screenshot/TAMPILAN%20WEB%20ASLI/siswa/detail%20kelas%20%28materi%29.png)
+
+### 5. Mengerjakan Kuis
+![Mengerjakan Kuis](Screenshot/TAMPILAN%20WEB%20ASLI/siswa/Kerjakan%20kuis.png)
+
+### 6. Leaderboard
+![Leaderboard](Screenshot/TAMPILAN%20WEB%20ASLI/guru/lihat%20leaderboard%20guru.png)
 ---
 
 **Developer:** M. Rizky Imam Fariyansah  
